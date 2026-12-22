@@ -1,0 +1,36 @@
+name: Verify original string-pattern-matching-net10
+
+on:
+  push:
+    paths:
+      - 'original/string-pattern-matching-net10/**'
+      - '.github/workflows/verify-original-pattern-matching.yml'
+  pull_request:
+    paths:
+      - 'original/string-pattern-matching-net10/**'
+      - '.github/workflows/verify-original-pattern-matching.yml'
+
+permissions:
+  contents: read
+
+defaults:
+  run:
+    shell: pwsh
+    working-directory: original/string-pattern-matching-net10
+
+jobs:
+  verify:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-dotnet@v6
+        with:
+          dotnet-version: '10.0.x'
+      - name: Restore locked benchmark dependencies
+        run: dotnet restore StringPatternMatching.csproj --locked-mode
+      - name: Restore checks project
+        run: dotnet restore checks/Checks.csproj --no-restore
+      - name: Build benchmark
+        run: dotnet build StringPatternMatching.csproj -c Release --no-restore
+      - name: Check all 45 return values
+        run: dotnet run --project checks/Checks.csproj -c Release --no-restore
