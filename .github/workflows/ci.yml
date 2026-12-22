@@ -1,6 +1,7 @@
 name: Verify original string-pattern-matching-net10
 
 on:
+  workflow_dispatch:
   push:
     paths:
       - 'original/string-pattern-matching-net10/**'
