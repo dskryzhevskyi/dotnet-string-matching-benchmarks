@@ -1,6 +1,7 @@
 name: Verify original string-pattern-matching-net10
 
 on:
+  workflow_dispatch:
   push:
     paths:
       - 'original/string-pattern-matching-net10/**'
@@ -29,7 +30,7 @@ jobs:
       - name: Restore locked benchmark dependencies
         run: dotnet restore StringPatternMatching.csproj --locked-mode
       - name: Restore checks project
-        run: dotnet restore checks/Checks.csproj --no-restore
+        run: dotnet restore checks/Checks.csproj
       - name: Build benchmark
         run: dotnet build StringPatternMatching.csproj -c Release --no-restore
       - name: Check all 45 return values
